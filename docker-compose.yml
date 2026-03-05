@@ -1,0 +1,9 @@
+services:
+  orchestrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: agent-capability-broker:local
+    command: ["--addr=:8080", "--secret=dev-secret-change-me"]
+    ports:
+      - "8080:8080"

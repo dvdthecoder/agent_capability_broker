@@ -1,0 +1,34 @@
+sequenceDiagram
+    participant Agent
+    participant Broker as Capability Broker
+    participant Cred as Credential Broker
+    participant GitHub as GitHub MCP
+    participant Conf as Confluence MCP
+    participant Audit as Audit Store
+
+    Agent->>Broker: POST /v1/capabilities/exchange (github)
+    Broker-->>Agent: root token + token_id
+    Agent->>Broker: POST /v1/capabilities/attenuate (github scope)
+    Broker-->>Agent: child token + child_id
+    Agent->>Cred: POST /v1/credentials/register (github binding)
+    Cred-->>Agent: binding metadata
+    Agent->>Cred: POST /v1/provider/access (github, capability)
+    Cred->>Broker: verify capability chain
+    Cred-->>Agent: provider_access_token
+    Agent->>GitHub: query PRs for deployment architecture
+    GitHub-->>Agent: PR candidates
+
+    Agent->>Broker: POST /v1/capabilities/exchange (confluence)
+    Broker-->>Agent: root token + token_id
+    Agent->>Broker: POST /v1/capabilities/attenuate (confluence page scope)
+    Broker-->>Agent: child token + child_id
+    Agent->>Cred: POST /v1/credentials/register (confluence binding)
+    Cred-->>Agent: binding metadata
+    Agent->>Cred: POST /v1/provider/access (confluence, capability)
+    Cred->>Broker: verify capability chain
+    Cred-->>Agent: provider_access_token
+    Agent->>Conf: query architecture docs
+    Conf-->>Agent: matching pages
+
+    Broker->>Audit: append exchange/attenuate/verify events
+    Cred->>Audit: append credential.register/provider.access events

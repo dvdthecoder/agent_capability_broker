@@ -1,1 +1,36 @@
+# Go
+bin/
+*.test
+*.out
+coverage.out
+
+# macOS
 .DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Secrets / credentials
+secrets/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+*.token
+*.secrets.*
+
+# local caches
+.tmp/
+
+# Generated docs/assets
+docs/*.svg
